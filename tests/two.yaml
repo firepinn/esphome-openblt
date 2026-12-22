@@ -1,0 +1,13 @@
+# Has to be refused: only one is possible.
+substitutions: {chip: two, tx: GPIO1, rx: GPIO3}
+packages: {common: !include common.yaml}
+esp8266:
+  board: d1_mini
+update:
+  - platform: openblt
+    name: "Second"
+    uart_id: mcu
+    file: firmware.bin
+    address: 0x08004000
+    version_marker: "MY-FW "
+    enter_bootloader: []

@@ -1,0 +1,6 @@
+substitutions: {chip: esp32, tx: GPIO17, rx: GPIO16}
+packages: {common: !include common.yaml}
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf

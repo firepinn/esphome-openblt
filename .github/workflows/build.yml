@@ -1,0 +1,20 @@
+name: build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        chip: [esp8266, esp32]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install esphome==2026.12.1
+      - run: python tests/make_image.py
+      - run: esphome compile tests/${{ matrix.chip }}.yaml
+      - name: A second one is refused
+        run: esphome config tests/two.yaml | tee out.txt || true; grep "Only one openblt update" out.txt
